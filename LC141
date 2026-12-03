@@ -1,0 +1,20 @@
+/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     struct ListNode *next;
+ * };
+ */
+bool hasCycle(struct ListNode* head) {
+    struct ListNode* temp=head;
+    struct ListNode* curr=head;
+    while (curr!=NULL&& curr->next!=NULL) {
+        curr=curr->next->next;          
+        temp=temp->next;    
+        if(curr==temp) {
+            return true;            
+        }
+    }
+
+    return false;               
+}
